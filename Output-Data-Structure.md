@@ -52,3 +52,4 @@ On the time Points level:
 - "ac:hasIndefiniteness": Float | Values from 0 to 1, encoding the uncertainty for a placing of a certain event (e.g.: 1) 
 - "time:positionInText": Int | Index value of the element within text, determines where in the original artifact this element is positioned (e.g.: 54)
 
+One data sample can be found [here](https://github.com/uclab-potsdam/dmacp/blob/main/output-sample.json).
