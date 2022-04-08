@@ -11,16 +11,24 @@ The JSON is nested according to the structure of the original text:
 ```
 |– Paragraph Level
     | – Entity level
+        | – Time point level
 ```
 
-A blurb of text is relevant when is wrapped within a `<div>` with a unique id, in this case `EssayBody`. Paragraphs are blurb of texts contain within `<p></p>` tags, usually carrying a meaningful id such as `P1`, `P2`, etc. Individual entities represent single temporal markers and hold precise information on their position both within time and discourse.
+A blurb of text is relevant when is wrapped within a `<div>` with a unique id, in this case `EssayBody`. Paragraphs are blurb of texts contain within `<p></p>` tags, usually carrying a meaningful id such as `P1`, `P2`, etc. Entities represent single temporal entities and hold precise information on their characteristics. One entity can include multiple time points. On the time point level precise information on the entity position is specified, while instants are [by design](https://www.w3.org/TR/2020/CR-owl-time-20200326/#time:ProperInterval) represented by one single time point, intervals can contain one or more time points.
 
 The output data will look something like:
 ```
 {
   {
     "paragraphNumber": 1,
-    "entities": [{...}, {...}, {...}]
+    "entities": [
+      {
+        "time:inXSDgYear": -1999997978,
+        "rdfs:label": "2 Billion Years Ago",
+        "ac:hasIndefiniteness": "1",
+        "time:positionInText": 1
+      },
+     , {...}, {...}]
   }, {...}, {...}
 },
 ```
@@ -38,4 +46,11 @@ On the entities level:
 - targets: Array | contains string identifiers of entities targeted by this entity
 - targetedBy: Array | contains string identifiers of entities that target this entity
 - textLabel: String | can be a custom label specified in the metatags or the content of the `<span>`.
-- childrenEntities: Array
+- timePoints: Array | contains individual time points with respective x (deep time) and y (time of the telling) positions.
+
+On the time Points level:
+- "time:inXSDgYear": Int | Proxy negative or positive value encoding one year according to the Gregorian calendar (e.g.: -1999997978)
+- "rdfs:label": String | Human readable label for the `time:inXSDgYear` property (e.g.: "2 Billion Years Ago")
+- "ac:hasIndefiniteness": Float | Values from 0 to 1, encoding the uncertainty for a placing of a certain event (e.g.: 1) 
+- "time:positionInText": Int | Index value of the element within text, determines where in the original artifact this element is positioned (e.g.: 54)
+
