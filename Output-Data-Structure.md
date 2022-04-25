@@ -1,5 +1,5 @@
 ## General purpose
-This page describes how the text content is transformed into JSON starting from the original metatags. It serves as a guide for whoever intends to adopt the same tagging synthax and logic, as well as for whoever wants to approach the problem of tagging and parsing unstructured text to obtain a structured and inter-operable dataset.
+This page describes how the text content is transformed into JSON starting from the original metatags. It serves as a guide for whoever intends to adopt the same tagging syntax and logic, as well as for whoever wants to approach the problem of tagging and parsing unstructured text to obtain a structured and inter-operable dataset.
 
 ***
 
